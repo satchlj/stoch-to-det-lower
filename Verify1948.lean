@@ -1,0 +1,5 @@
+import Mathlib.Util.AssertNoSorry
+import StochToDet1948
+
+assert_no_sorry StochToDet1948.lower_bound_1948590306
+#print axioms StochToDet1948.lower_bound_1948590306

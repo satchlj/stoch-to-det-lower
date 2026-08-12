@@ -1,7 +1,7 @@
 name = "stoch_to_det"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["stoch_to_det"]
+defaultTargets = ["stoch_to_det", "StochToDet1948"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ maxSynthPendingDepth = 3
 
 [[lean_lib]]
 name = "stoch_to_det"
+
+[[lean_lib]]
+name = "StochToDet1948"

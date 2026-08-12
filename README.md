@@ -1,45 +1,67 @@
-# stoch_to_det
+# A Lean certificate for the `1.948590306` lower bound
 
-The headline declarations are collected in
-`stoch_to_det/MainTheorems.lean`:
+This repository proves, for one explicit probability mass function
+`witnessP : Fin 5 × Fin 5 → ℝ`, that
 
-- `stoch_to_det.generalized_stoch_to_det_Cdagger1771_joint` <- This is the existence theorem of the finite bound.
-- `stoch_to_det.Cdagger1771_lt_1771` <- This is the theorem which says C <= 1771
+```lean
+theorem lower_bound_1948590306 :
+    (1948590306 / 1000000000 : ℝ) ≤ T witnessP / tau witnessP
+```
 
+It also packages the result without naming the witness:
 
-## Verification
+```lean
+theorem exists_lower_bound_1948590306 :
+    ∃ p : Fin 5 × Fin 5 → ℝ, IsPMF p ∧
+      (1948590306 / 1000000000 : ℝ) ≤ T p / tau p
+```
 
-Install `elan`, then run from this directory:
+Here `T`, `tau`, `Latent`, `score`, and `IsDet` are David Lorell's definitions,
+imported unchanged from
+[`DLorell/stoch_to_det#2`](https://github.com/DLorell/stoch_to_det/pull/2) at
+commit [`34e3f898`](https://github.com/DLorell/stoch_to_det/commit/34e3f898f114810942e669e5e73866030d784fae).
+The `N = 2` soft witness has latent alphabet `Fin 2`.
+
+## Verify
+
+Install `elan`, then run:
 
 ```sh
-./verify.sh
+lake build StochToDet1948
+lake env lean Verify1948.lean
 ```
 
-The first run may download the pinned Lean toolchain and Mathlib dependencies.
-The verifier:
+On a warm build, the eight exhaustive shards run concurrently and check all
+`2^25` cuts in about one minute. The remaining proof takes a few seconds.
 
-1. rejects unfinished or disallowed source constructs;
-2. builds the complete library;
-3. checks transitively that the public declarations contain no `sorryAx`; and
-4. validates their complete axiom dependencies against the expected set.
+## Certificate
 
-The expected axiom set for each public declaration is exactly:
+The proof combines an explicit stochastic `Fin 2` latent with an additive dual
+certificate for the deterministic optimum. It checks every cut of the `5 × 5`
+support using fixed-point integer bounds. Thirteen near-tight cuts are discharged
+by exact rational inequalities. Rational interval bounds for logarithms and a
+final exact rational comparison connect the computation to the real-valued
+definitions.
 
-```text
-[propext, Classical.choice, Quot.sound]
-```
+`StochToDet1948/Implementation.lean` proves that the optimized array checker used
+by the exhaustive computation equals the direct finite-sum checker. There are no
+`sorry`, `admit`, custom `axiom`, or `implemented_by` declarations in the new
+certificate sources.
 
-The two checker commands may also be run directly:
+The exhaustive finite propositions use Lean's `native_decide`; accordingly,
+`#print axioms` reports the generated native-decision axioms in addition to
+`propext`, `Classical.choice`, and `Quot.sound`. This is a compiler-backed Lean
+certificate, not a proof whose final term is checked by the kernel alone.
 
-```sh
-lake build --log-level=error stoch_to_det
-lake env lean Verify.lean
-```
+The proof is split only where compilation benefits from it:
 
-## Reproducibility files
+- `Data.lean`, `Certificate.lean`: the witness and dual certificate.
+- `Fast.lean`, `Shard0.lean` through `Shard7.lean`: the exhaustive checker.
+- `Implementation.lean`, `Coverage.lean`, `Sound.lean`: checker equivalence and
+  soundness.
+- `LogBounds.lean`, `Numerics.lean`: rational logarithm enclosures.
+- `Bound.lean`, `Proof.lean`: the dual bound and final theorem.
 
-- `lean-toolchain` pins Lean.
-- `lakefile.toml` declares the library and its Mathlib release.
-- `lake-manifest.json` pins the complete transitive dependency graph.
-- `stoch_to_det.lean` is the root module.
-- `stoch_to_det/` contains the proof sources.
+The original `stoch_to_det/` tree is retained verbatim so that the theorem is
+checked against the exact reference definitions. Its upstream results can still
+be verified with `./verify.sh`.
