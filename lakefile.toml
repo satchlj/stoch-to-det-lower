@@ -1,6 +1,8 @@
 name = "stoch_to_det"
 version = "0.1.0"
 keywords = ["math"]
+# The 1.96 certificate shards are intentionally replayed sequentially by
+# `verify1960.sh`; a fully parallel clean build exceeds 16 GB of RAM.
 defaultTargets = ["stoch_to_det", "StochToDet1948"]
 
 [[require]]
@@ -18,3 +20,6 @@ name = "stoch_to_det"
 
 [[lean_lib]]
 name = "StochToDet1948"
+
+[[lean_lib]]
+name = "StochToDet1960"

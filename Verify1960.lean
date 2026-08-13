@@ -1,0 +1,11 @@
+import Mathlib.Util.AssertNoSorry
+import StochToDet1960
+
+assert_no_sorry StochToDet1960.exists_lower_bound_196
+#print axioms StochToDet1960.exists_lower_bound_196
+
+assert_no_sorry StochToDet1960.exists_lower_bound_1960073
+#print axioms StochToDet1960.exists_lower_bound_1960073
+
+assert_no_sorry StochToDet1960.exists_lower_bound_1960073002187
+#print axioms StochToDet1960.exists_lower_bound_1960073002187
